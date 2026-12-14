@@ -1,0 +1,22 @@
+{
+ "title": "比特币与点对点网络",
+ "subtitle": "一条链怎样在没有中心的地方运转",
+ "series": "新旧金融与价值博弈",
+ "volume": "比特币与点对点网络",
+ "volume_no": 2,
+ "volume_full": "第二册　比特币与点对点网络",
+ "author": "Dr. Dezeming",
+ "year": "2026",
+ "pdf": "v2-bitcoin-p2p.pdf",
+ "accent": "#8a6329",
+ "tagline": "没有服务器，没有管理员，一本账照样能对齐",
+ "keywords": "比特币,UTXO,脚本,点对点网络,DHT,Kademlia,女巫攻击,矿池,全节点",
+ "blurb": [
+  "这一册把比特币拆到底层，也把支撑它的点对点网络单独讲清楚。交易长什么样，脚本怎样验证一笔花费，区块头里为什么要放一棵梅克尔树；Napster、Gnutella、BitTorrent 各自栽在哪一步，Kademlia 怎样在几十万个节点里找到目标，比特币的传话协议又为什么比想象中保守。",
+  "最后两章落到手上：跑一个全节点，用命令行和 Python 读一笔原始交易，自己算一遍手续费和找零。看懂这些，再听到“链上数据”四个字就不会发虚。"
+ ],
+ "subject": "新旧金融与价值博弈：比特币与点对点网络",
+ "cover": "images/cover.jpg",
+ "cover_overlay": true,
+ "edition": "2026 年第一版"
+}
