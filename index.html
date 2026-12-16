@@ -92,6 +92,8 @@
             var route = decodeURI(location.hash.replace(/^#\/?/, '').split('?')[0]);
             if (!route || /\/$/.test(route)) { route += 'README.md'; }
             var dir = route.replace(/[^\/]*$/, '');
+            var base = location.pathname.replace(/[^\/]*$/, '');
+            var repo = base.split('/').filter(Boolean).pop() || '';
             function normalize(from, p) {
               var stack = from.split('/').filter(Boolean);
               p.split('/').forEach(function (seg) {
@@ -102,9 +104,46 @@
             }
             document.querySelectorAll('.markdown-section img').forEach(function (img) {
               var src = img.getAttribute('src') || '';
-              if (!src || /^(https?:|data:)/.test(src)) { return; }
-              var rooted = src.charAt(0) === '/';
-              img.setAttribute('src', normalize(rooted ? '' : dir, rooted ? src.slice(1) : src));
+              if (!src || /^(https?:|data:|blob:|mailto:)/.test(src)) { return; }
+              var raw = src.replace(/^\/+/, '');
+              var path;
+              if (repo && raw.indexOf(repo + '/') === 0) {
+                path = raw.slice(repo.length + 1);
+              } else if (raw.indexOf('books/') === 0 || raw.indexOf('images/') === 0) {
+                path = raw;
+              } else {
+                path = normalize(dir, raw);
+              }
+              img.setAttribute('src', base + path);
+            });
+            // 各册首页的下载链接写的是 ../../output/*.pdf，也按站点根重写
+            document.querySelectorAll('.markdown-section a[href]').forEach(function (a) {
+              var href = a.getAttribute('href') || '';
+              var pathOnly = href.split('#')[0].split('?')[0];
+              if (!/\.pdf$/i.test(pathOnly) || /^[a-z]+:\/\//i.test(href)) { return; }
+              var raw = href.replace(/^\/+/, '');
+              if (repo && raw.indexOf(repo + '/') === 0) {
+                a.setAttribute('href', base + raw.slice(repo.length + 1));
+              } else if (raw.indexOf('output/') === 0) {
+                a.setAttribute('href', base + raw);
+              } else {
+                a.setAttribute('href', base + normalize(dir, raw));
+              }
+            });
+            // 把图片的 alt 写成图下的图注：docsify 不会渲染 alt，PDF 里靠 bookkit 的 figure 输出
+            document.querySelectorAll('.markdown-section p > img[alt]').forEach(function (img) {
+              var alt = (img.getAttribute('alt') || '').trim();
+              if (!alt) { return; }
+              var p = img.parentElement;
+              if (p.children.length !== 1) { return; }
+              var fig = document.createElement('figure');
+              fig.className = 'fig';
+              p.parentNode.insertBefore(fig, p);
+              p.parentNode.removeChild(p);
+              fig.appendChild(img);
+              var cap = document.createElement('figcaption');
+              cap.textContent = alt;
+              fig.appendChild(cap);
             });
             if (window.renderMathInElement) {
               window.renderMathInElement(document.querySelector('.markdown-section'), {
