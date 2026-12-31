@@ -40,7 +40,7 @@ for i, x in enumerate(xs):
     hot = i in path
     S.box(ax, x, ys[0], W, 7, "T%d" % (i + 1), fs=7.0,
           fc=S.GOLD_L if hot else S.BG, ec=S.GOLD if hot else S.GRAY)
-for lv in (1, 2, 3):
+for lv in (1, 2):
     for i, cx in enumerate(node_x[lv]):
         S.box(ax, cx - W / 2, ys[lv], W, 7, "H%d%d" % (lv, i + 1), fs=6.6,
               fc=S.DEEP_BG, ec=S.DEEP_L)
