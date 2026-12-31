@@ -44,7 +44,7 @@ for lv in (1, 2, 3):
     for i, cx in enumerate(node_x[lv]):
         S.box(ax, cx - W / 2, ys[lv], W, 7, "H%d%d" % (lv, i + 1), fs=6.6,
               fc=S.DEEP_BG, ec=S.DEEP_L)
-S.box(ax, node_x[3][0] - 12, ys[3], 24, 7, "默克尔根", fs=7.4, fc=S.DEEP_BG, ec=S.DEEP)
+S.box(ax, node_x[3][0] - 12, ys[3], 24, 7, "梅克尔根", fs=7.4, fc=S.DEEP_BG, ec=S.DEEP)
 
 for i, cx in enumerate(centers):
     S.line(ax, (cx, ys[0] + 7), (node_x[1][i // 2], ys[1]), color=S.GRAY, lw=0.6)
@@ -56,5 +56,5 @@ for lv in (1, 2):
 S.line(ax, (centers[4], ys[0] + 7), (node_x[1][2], ys[1]), color=S.GOLD, lw=1.6)
 S.line(ax, (node_x[1][2], ys[1] + 7), (node_x[2][1], ys[2]), color=S.GOLD, lw=1.6)
 S.line(ax, (node_x[2][1], ys[2] + 7), (node_x[3][0], ys[3]), color=S.GOLD, lw=1.6)
-S.label(ax, 90, 2.0, "验证 T5 只需兄弟摘要 T6、H14、H21", fs=7.0, color=S.GOLD, ha="center")
+S.label(ax, 48, 1.8, "验证 T5 只需兄弟摘要 T6、H14、H21", fs=7.0, color=S.GOLD, ha="center")
 S.save(fig, "intro", "ch04", "fig04-2.png")
